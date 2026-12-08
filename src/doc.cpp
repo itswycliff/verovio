@@ -464,12 +464,12 @@ void Doc::ExportMIDI(smf::MidiFile *midiFile)
     if (scoreDef->HasMidiBpm()) {
         tempo = scoreDef->GetMidiBpm();
         tempoEventTicks.insert(0);
-        midiFile->addTempo(0, 0, tempo);
+        midiFile->addTempo(0, 0, tempo * m_options->m_midiTempoAdjustment.GetValue());
     }
     else if (scoreDef->HasMm()) {
         tempo = Tempo::CalcTempo(scoreDef);
         tempoEventTicks.insert(0);
-        midiFile->addTempo(0, 0, tempo);
+        midiFile->addTempo(0, 0, tempo * m_options->m_midiTempoAdjustment.GetValue());
     }
 
     // set MIDI tuning
